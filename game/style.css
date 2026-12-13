@@ -1,0 +1,31 @@
+/* Ember Lanterns page shell: the game itself is one canvas, scaled to fit
+   the window while keeping its 1280x800 logical layout readable. */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0; min-height: 100%;
+  background: #14100e radial-gradient(1100px 620px at 50% 18%, #33231a 0%, #14100e 68%);
+  color: #f3e6d2;
+  font-family: Georgia, "Times New Roman", serif;
+}
+#stage {
+  min-height: 100vh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 12px;
+}
+#game {
+  width: min(1280px, 98vw);
+  height: auto;
+  aspect-ratio: 1280 / 800;
+  border: 2px solid #6b4a2f;
+  border-radius: 10px;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.65), 0 0 0 4px #241812;
+  background: #1d1712;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+#fallback {
+  margin: 10px 0 0; font-size: 14px; color: #c9b18c; text-align: center;
+}
+@media (max-height: 860px) {
+  #game { width: min(1280px, 98vw, calc((100vh - 64px) * 1.6)); }
+}
